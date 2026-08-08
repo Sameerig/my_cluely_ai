@@ -6,6 +6,8 @@ A lightweight real-time desktop assistant that continuously listens for speech,
 watches your screen, and generates intelligent contextual responses.
 """
 
+from dotenv import load_dotenv
+load_dotenv()
 import time
 import sys
 import signal

@@ -60,10 +60,11 @@ def listen_and_transcribe(seconds=5, silence_threshold=0.01):
         
         # Record audio from microphone (back to reliable full-duration recording)
         recording = sd.rec(
-            int(seconds * 16000), 
-            samplerate=16000, 
-            channels=1, 
-            dtype=np.float32
+        int(seconds * 16000),
+        samplerate=16000,
+        channels=1,
+        dtype=np.float32,
+        device=1
         )
         sd.wait()  # Wait for recording to complete
         
@@ -93,7 +94,13 @@ def test_microphone():
     print("🎙️ Testing microphone...")
     try:
         # Quick test recording
-        test_recording = sd.rec(int(1 * 16000), samplerate=16000, channels=1)
+        test_recording = sd.rec(
+        int(1 * 16000),
+        samplerate=16000,
+        channels=1,
+        dtype=np.float32,
+        device=1
+        )
         sd.wait()
         
         max_level = np.max(np.abs(test_recording))

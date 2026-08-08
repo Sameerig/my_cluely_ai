@@ -81,7 +81,7 @@ class LLMRunner:
             
             genai.configure(api_key=api_key)
             # Use gemini-1.5-flash for faster responses
-            self.gemini_model = genai.GenerativeModel('gemini-1.5-flash')
+            self.gemini_model = genai.GenerativeModel('gemini-3.6-flash')
             self.model_loaded = True
             print("✅ Gemini client initialized")
             return True
@@ -207,7 +207,7 @@ def test_llm():
     
     test_prompt = "You are a helpful AI assistant. Respond with a brief greeting."
     
-    response = run_llm(test_prompt, max_tokens=50)
+    response = run_llm(test_prompt, max_tokens=500)
     
     if response and not response.startswith("❌"):
         print("✅ LLM test successful")
